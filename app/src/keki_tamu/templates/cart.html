@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+
+{% if lines %}
+<table class="lines">
+  <thead><tr><th>Cake</th><th>Price</th><th>Quantity</th><th class="num">Subtotal</th><th></th></tr></thead>
+  <tbody>
+    {% for line in lines %}
+    <tr>
+      <td>{{ line.cake.name }} <span class="muted">{{ line.cake.size }}</span></td>
+      <td>{{ line.cake.price_kes | kes }}</td>
+      <td>
+        <form method="post" action="/cart/update" class="inline">
+          <input type="hidden" name="cake_id" value="{{ line.cake.id }}">
+          <input type="number" name="quantity" value="{{ line.quantity }}">
+          <button type="submit" class="quiet">Update</button>
+        </form>
+      </td>
+      <td class="num">{{ line.subtotal | kes }}</td>
+      <td>
+        <form method="post" action="/cart/remove" class="inline">
+          <input type="hidden" name="cake_id" value="{{ line.cake.id }}">
+          <button type="submit" class="quiet">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><td colspan="3">Total</td><td class="num">{{ total | kes }}</td><td></td></tr></tfoot>
+</table>
+<p class="actions"><a class="button" href="/checkout">Go to checkout</a> <a href="/">Keep shopping</a></p>
+{% else %}
+<p class="lead">Your cart is empty. <a href="/">Choose a cake</a> to get started.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Our cakes{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">Baked fresh every morning</p>
+  <h1>Cakes for every celebration</h1>
+  <p class="lead">Order before 6 pm for delivery anywhere in Nairobi from tomorrow. Pay securely with M-Pesa.</p>
+</section>
+
+<ul class="cakes">
+  {% for cake in cakes %}
+  <li class="cake">
+    <div class="initial">{{ cake.name[0] }}</div>
+    <h2>{{ cake.name }}</h2>
+    <p class="meta">{{ cake.size }} · {{ cake.price_kes | kes }}</p>
+    <p>{{ cake.description }}</p>
+    <form method="post" action="/cart/add" class="inline">
+      <input type="hidden" name="cake_id" value="{{ cake.id }}">
+      <label>Qty <input type="number" name="quantity" value="1" min="1" max="10"></label>
+      <button type="submit">Add to cart</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

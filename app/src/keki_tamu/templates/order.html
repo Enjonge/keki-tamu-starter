@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.reference }}{% endblock %}
+{% block content %}
+{% if order.status == "paid" %}
+<p class="kicker">Asante!</p>
+<h1>Your order is confirmed</h1>
+<p class="lead">We'll start baking and deliver on <strong>{{ order.delivery_date.strftime("%A %d %B") }}</strong>.</p>
+{% else %}
+<p class="kicker">Almost there</p>
+<h1>We're waiting for your payment</h1>
+<p class="lead"><a href="/orders/{{ order.reference }}/pay">Pay with M-Pesa</a> to confirm your order.</p>
+{% endif %}
+
+<dl class="facts">
+  <dt>Order</dt><dd>{{ order.reference }}</dd>
+  <dt>Name</dt><dd>{{ order.customer_name }}</dd>
+  <dt>Phone</dt><dd>{{ order.phone }}</dd>
+  <dt>Paid</dt><dd>{{ order.paid_kes | kes }}</dd>
+</dl>
+
+<h2>What you ordered</h2>
+<table class="lines">
+  <tbody>
+    {% for line in lines %}
+    <tr><td>{{ line.quantity }} × {{ line.cake.name }}</td><td class="num">{{ line.subtotal | kes }}</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><td>Total</td><td class="num">{{ total | kes }}</td></tr></tfoot>
+</table>
+{% endblock %}

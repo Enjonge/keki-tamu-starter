@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+
+<div class="split">
+  <form method="post" action="/checkout" class="stack">
+    {% if errors %}
+    <ul class="errors">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    {% endif %}
+    <label>Your name
+      <input type="text" name="customer_name" value="{{ form.customer_name or '' }}" maxlength="80">
+    </label>
+    <label>M-Pesa phone number
+      <input type="tel" name="phone" value="{{ form.phone or '' }}" placeholder="0712 345 678">
+    </label>
+    <label>Delivery date
+      <input type="date" name="delivery_date" value="{{ form.delivery_date or '' }}" min="{{ earliest.isoformat() }}">
+    </label>
+    <button type="submit">Pay {{ total | kes }} with M-Pesa</button>
+  </form>
+
+  <aside class="summary">
+    <h2>Your order</h2>
+    <ul>
+      {% for line in lines %}<li>{{ line.quantity }} × {{ line.cake.name }} <span>{{ line.subtotal | kes }}</span></li>{% endfor %}
+    </ul>
+    <p class="total">Total <span>{{ total | kes }}</span></p>
+  </aside>
+</div>
+{% endblock %}

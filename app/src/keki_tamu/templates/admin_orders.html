@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Order book{% endblock %}
+{% block content %}
+<h1>Mama Keki's order book</h1>
+<p class="lead">The 100 most recent orders.</p>
+
+<table class="lines">
+  <thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Delivery</th><th class="num">Total</th><th class="num">Paid</th><th>Payments</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.reference }}</td>
+      <td>{{ order.customer_name }}</td>
+      <td>{{ order.phone }}</td>
+      <td>{{ order.delivery_date }}</td>
+      <td class="num">{{ order.total_kes | kes }}</td>
+      <td class="num">{{ order.paid_kes | kes }}</td>
+      <td>{{ order.payment_count }}</td>
+      <td><span class="status {{ order.status }}">{{ order.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

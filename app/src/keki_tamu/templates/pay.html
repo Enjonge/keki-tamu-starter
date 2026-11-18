@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Pay with M-Pesa{% endblock %}
+{% block content %}
+<h1>Check your phone</h1>
+<p class="lead">We've sent an M-Pesa request to <strong>{{ order.phone }}</strong>. Enter your PIN to pay.</p>
+
+<div class="phone">
+  <p class="phone-title">M-PESA</p>
+  <p>Pay <strong>{{ order.total_kes | kes }}</strong> to <strong>KEKI TAMU</strong> for order {{ order.reference }}?</p>
+  {% if error %}<p class="phone-error">{{ error }}</p>{% endif %}
+  <form method="post" action="/orders/{{ order.reference }}/pay" class="stack">
+    <label>Enter M-PESA PIN
+      <input type="password" name="pin" inputmode="numeric" autocomplete="off">
+    </label>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<p class="note">This is a simulation — no real money moves. Any 4-digit PIN pays; <code>0000</code> cancels the payment.</p>
+{% endblock %}
