@@ -1,20 +1,16 @@
 {
   "info": {
     "name": "Keki Tamu API Checks",
-    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "description": "Manual API and HTTP endpoint checks for Keki Tamu (Chapter 4)",
     "schema": "https://getpostman.com"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://34.35.72.55",
-      "type": "string"
+      "value": "http://34.35.72.55"
     },
     {
       "key": "adminPassword",
-      "value": "REPLACE_WITH_ADMIN_PASSWORD",
-      "type": "string"
+      "value": "REPLACE_WITH_ADMIN_PASSWORD"
     }
   ],
   "item": [
@@ -22,83 +18,82 @@
       "name": "1. Health Check (GET /health)",
       "request": {
         "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/health",
-          "host": ["{{baseUrl}}"],
-          "path": ["health"]
-        }
+        "url": "{{baseUrl}}/health"
       }
     },
     {
       "name": "2. Browse Cake Catalogue (GET /)",
       "request": {
         "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/",
-          "host": ["{{baseUrl}}"],
-          "path": [""]
-        }
+        "url": "{{baseUrl}}/"
       }
     },
     {
       "name": "3. Add Cake to Cart (POST /cart/add)",
       "request": {
         "method": "POST",
-        "header": [],
         "body": {
           "mode": "urlencoded",
           "urlencoded": [
-            { "key": "cake_id", "value": "1", "type": "text" },
-            { "key": "quantity", "value": "2", "type": "text" }
+            {
+              "key": "cake_id",
+              "value": "1"
+            },
+            {
+              "key": "quantity",
+              "value": "2"
+            }
           ]
         },
-        "url": {
-          "raw": "{{baseUrl}}/cart/add",
-          "host": ["{{baseUrl}}"],
-          "path": ["cart", "add"]
-        }
+        "url": "{{baseUrl}}/cart/add"
       }
     },
     {
       "name": "4. Negative Checkout Validation (POST /checkout)",
       "request": {
         "method": "POST",
-        "header": [],
         "body": {
           "mode": "urlencoded",
           "urlencoded": [
-            { "key": "customer_name", "value": "", "type": "text" },
-            { "key": "phone", "value": "123", "type": "text" },
-            { "key": "delivery_date", "value": "2020-01-01", "type": "text" }
+            {
+              "key": "customer_name",
+              "value": ""
+            },
+            {
+              "key": "phone",
+              "value": "123"
+            },
+            {
+              "key": "delivery_date",
+              "value": "2020-01-01"
+            }
           ]
         },
-        "url": {
-          "raw": "{{baseUrl}}/checkout",
-          "host": ["{{baseUrl}}"],
-          "path": ["checkout"]
-        }
+        "url": "{{baseUrl}}/checkout"
       }
     },
     {
       "name": "5. Create Order via Checkout (POST /checkout)",
       "request": {
         "method": "POST",
-        "header": [],
         "body": {
           "mode": "urlencoded",
           "urlencoded": [
-            { "key": "customer_name", "value": "Postman QA", "type": "text" },
-            { "key": "phone", "value": "0712345678", "type": "text" },
-            { "key": "delivery_date", "value": "2026-12-20", "type": "text" }
+            {
+              "key": "customer_name",
+              "value": "Postman QA"
+            },
+            {
+              "key": "phone",
+              "value": "0712345678"
+            },
+            {
+              "key": "delivery_date",
+              "value": "2026-12-20"
+            }
           ]
         },
-        "url": {
-          "raw": "{{baseUrl}}/checkout",
-          "host": ["{{baseUrl}}"],
-          "path": ["checkout"]
-        }
+        "url": "{{baseUrl}}/checkout"
       }
     },
     {
@@ -107,17 +102,18 @@
         "auth": {
           "type": "basic",
           "basic": [
-            { "key": "username", "value": "mamakeki", "type": "string" },
-            { "key": "password", "value": "{{adminPassword}}", "type": "string" }
+            {
+              "key": "username",
+              "value": "mamakeki"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}"
+            }
           ]
         },
         "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/admin/orders",
-          "host": ["{{baseUrl}}"],
-          "path": ["admin", "orders"]
-        }
+        "url": "{{baseUrl}}/admin/orders"
       }
     }
   ]
