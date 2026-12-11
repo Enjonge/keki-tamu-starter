@@ -4,7 +4,7 @@
 Our Recovery Point Objective (RPO) is **24 hours**, because automated `pg_dump` backups run once daily at 02:00 AM, meaning at most one day of orders could be lost in a worst-case database failure.
 
 ## Screen Recording Verification
-- **2-Minute Restore Drill Video:** [Watch the Disaster Recovery Recording](<PASTE_GOOGLE_DRIVE_LINK>)
+- **2-Minute Restore Drill Video:** [Watch the Disaster Recovery Recording](https://drive.google.com/file/d/1TDJquNs3ls5L-Vk3S8cY-BwSNdrSejZ3/view?usp=sharing)
 
 ## Recovery Command Used
 ```bash
