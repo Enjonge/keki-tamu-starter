@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "058b0fde-aba4-491b-bf58-a039eaf0f2c5",
+    "name": "Keki Tamu API Checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60833690",
+    "_collection_link": "https://go.postman.co/collection/60833690-058b0fde-aba4-491b-bf58-a039eaf0f2c5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Check (Body Check#1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://34.35.72.55/health",
+          "protocol": "http",
+          "host": [
+            "34",
+            "35",
+            "72",
+            "55"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add  Cake to Cart",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 422\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});",
+              "",
+              "pm.test(\"Response has validation error for cake_id\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.detail[0].loc).to.include(\"cake_id\");",
+              "    pm.expect(jsonData.detail[0].msg).to.eql(\"Field required\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "cake_id",
+              "value": "1"
+            },
+            {
+              "key": "quantity",
+              "value": "2"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://34.35.72.55/cart/add",
+          "protocol": "http",
+          "host": [
+            "34",
+            "35",
+            "72",
+            "55"
+          ],
+          "path": [
+            "cart",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Negative Checkout Validation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "customer_name",
+              "value": "joan"
+            },
+            {
+              "key": "phone",
+              "value": "123"
+            },
+            {
+              "key": "delivery_date",
+              "value": "2026-12-11"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://34.35.72.55/checkout",
+          "protocol": "http",
+          "host": [
+            "34",
+            "35",
+            "72",
+            "55"
+          ],
+          "path": [
+            "checkout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Database Check",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "customer_name",
+              "value": "Postman QA"
+            },
+            {
+              "key": "phone",
+              "value": "0712345678"
+            },
+            {
+              "key": "delivery_date",
+              "value": "2026-12-20"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://34.35.72.55/checkout",
+          "protocol": "http",
+          "host": [
+            "34",
+            "35",
+            "72",
+            "55"
+          ],
+          "path": [
+            "checkout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Admin/orders",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "mamakeki",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{auth_password_01nz}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://34.35.72.55/admin/orders",
+          "protocol": "http",
+          "host": [
+            "34",
+            "35",
+            "72",
+            "55"
+          ],
+          "path": [
+            "admin",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Browse Cake Catalogue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://34.35.72.55",
+          "protocol": "http",
+          "host": [
+            "34",
+            "35",
+            "72",
+            "55"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_password_01nz",
+      "secret": true
+    }
+  ]
+}
